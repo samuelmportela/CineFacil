@@ -1,35 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../services/tmdb_service.dart';
-import '../services/location_service.dart';
-import '../providers/ticket_provider.dart';
-import '../components/movie_card.dart';
 
+import '../../location/services/location_service.dart';
+import '../../tickets/providers/ticket_provider.dart';
+import '../models/movie.dart';
+import '../services/tmdb_service.dart';
+import '../widgets/movie_card.dart';
+
+/// Tela inicial: catálogo de filmes em cartaz e cidade detectada.
+///
+/// Os serviços podem ser injetados via construtor, o que permite testar a
+/// tela sem depender de internet nem de GPS.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    TmdbService? tmdbService,
+    LocationService? locationService,
+  })  : _tmdbService = tmdbService,
+        _locationService = locationService;
+
+  final TmdbService? _tmdbService;
+  final LocationService? _locationService;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late Future<List<dynamic>> _filmesFuturos;
+  late Future<List<Movie>> _filmesFuturos;
   String _cidadeAtual = 'Buscando localização...';
 
   @override
   void initState() {
     super.initState();
-    // Inicia a requisição à API do TMDB ao abrir a tela
-    _filmesFuturos = TmdbService.obterFilmesEmCartaz();
-    // Busca a localização do dispositivo via GPS
+    _filmesFuturos =
+        (widget._tmdbService ?? TmdbService()).obterFilmesEmCartaz();
     _buscarLocalizacao();
   }
 
   Future<void> _buscarLocalizacao() async {
-    final cidade = await LocationService.obterCidadeAtual();
-    if (mounted) {
-      setState(() => _cidadeAtual = cidade);
-    }
+    final service = widget._locationService ?? const LocationService();
+    final cidade = await service.obterCidadeAtual();
+    if (mounted) setState(() => _cidadeAtual = cidade);
   }
 
   @override
@@ -58,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: Colors.blue[900],
         foregroundColor: Colors.white,
         actions: [
-          // Escuta o Estado Global para exibir o contador de ingressos em tempo real
+          // Estado global: contador de ingressos atualizado em tempo real.
           Consumer<TicketProvider>(
             builder: (context, provider, _) {
               return Padding(
@@ -77,19 +89,23 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      // O FutureBuilder gerencia a conexão e os estados da requisição
-      body: FutureBuilder<List<dynamic>>(
+      body: FutureBuilder<List<Movie>>(
         future: _filmesFuturos,
         builder: (context, snapshot) {
-          // 1. Feedback visual de carregamento
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
-          
-          // 2. Tratamento de erro
+
           if (snapshot.hasError) {
-            return const Center(
-              child: Text('Erro ao carregar filmes. Verifique sua conexão.'),
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(
+                  '${snapshot.error}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
             );
           }
 
@@ -99,24 +115,11 @@ class _HomeScreenState extends State<HomeScreen> {
             );
           }
 
-          final filmesTmdb = snapshot.data!;
-
           return ListView.builder(
             padding: const EdgeInsets.all(16.0),
-            itemCount: filmesTmdb.length,
+            itemCount: snapshot.data!.length,
             itemBuilder: (context, index) {
-              final tmdbMovie = filmesTmdb[index];
-              
-              final movieAdaptado = {
-                'title': tmdbMovie['title'] ?? 'Sem Título',
-                'genre': 'Nota TMDB: ${tmdbMovie['vote_average']}', 
-                'duration': 'Lançamento: ${tmdbMovie['release_date']}',
-                'rating': tmdbMovie['adult'] == true ? '18' : 'Livre',
-                'poster': tmdbMovie['poster_path'],
-                'sinopse': tmdbMovie['overview'],
-              };
-
-              return MovieCard(movie: movieAdaptado);
+              return MovieCard(movie: snapshot.data![index]);
             },
           );
         },

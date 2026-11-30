@@ -14,9 +14,13 @@ build/
 *.log
 .pub-cache/
 .pub/
+.dart_tool/
 build/
 *.apk
 *.aab
+
+# Relatórios de cobertura (gerados por flutter test --coverage)
+coverage/
 
 # IDE
 .vscode/

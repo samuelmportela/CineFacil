@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+
 import '../providers/ticket_provider.dart';
 
+/// Lista dos ingressos digitais salvos no dispositivo.
 class TicketsScreen extends StatelessWidget {
   const TicketsScreen({super.key});
 
@@ -28,7 +30,6 @@ class TicketsScreen extends StatelessWidget {
             itemCount: ticketProvider.ingressos.length,
             itemBuilder: (context, index) {
               final ingresso = ticketProvider.ingressos[index];
-              final qrData = 'Filme: ${ingresso['movieTitle']} | Poltrona: ${ingresso['seat']}';
 
               return Card(
                 margin: const EdgeInsets.all(12),
@@ -37,29 +38,33 @@ class TicketsScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       Text(
-                        ingresso['movieTitle'],
-                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        ingresso.movieTitle,
+                        style: const TextStyle(
+                            fontSize: 20, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 8),
-                      Text('Poltrona: ${ingresso['seat']}', style: const TextStyle(fontSize: 16)),
+                      Text('Poltrona: ${ingresso.seat}',
+                          style: const TextStyle(fontSize: 16)),
                       const SizedBox(height: 16),
                       QrImageView(
-                        data: qrData,
+                        data: ingresso.qrData,
                         version: QrVersions.auto,
                         size: 150.0,
                       ),
                       const SizedBox(height: 16),
                       ElevatedButton.icon(
                         onPressed: () {
-                          ticketProvider.removerIngresso(ingresso['id']);
+                          ticketProvider.removerIngresso(ingresso.id);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Ingresso cancelado com sucesso.')),
+                            const SnackBar(
+                                content: Text('Ingresso cancelado com sucesso.')),
                           );
                         },
                         icon: const Icon(Icons.delete),
                         label: const Text('Cancelar Ingresso'),
-                        style: ElevatedButton.styleFrom(foregroundColor: Colors.red),
-                      )
+                        style: ElevatedButton.styleFrom(
+                            foregroundColor: Colors.red),
+                      ),
                     ],
                   ),
                 ),

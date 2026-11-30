@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+
 import 'checkout_screen.dart';
 
+/// Mapa interativo da sala com seleção de uma poltrona.
 class SeatSelectionScreen extends StatefulWidget {
-  final String movieTitle;
-
   const SeatSelectionScreen({super.key, required this.movieTitle});
+
+  final String movieTitle;
 
   @override
   State<SeatSelectionScreen> createState() => _SeatSelectionScreenState();
@@ -12,7 +14,11 @@ class SeatSelectionScreen extends StatefulWidget {
 
 class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
   String? selectedSeat;
-  final List<String> seats = ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3'];
+  final List<String> seats = const [
+    'A1', 'A2', 'A3',
+    'B1', 'B2', 'B3',
+    'C1', 'C2', 'C3',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -32,17 +38,22 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                 padding: const EdgeInsets.all(12),
                 width: double.infinity,
                 color: Colors.grey[300],
-                child: const Text('TELA DO CINEMA', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text(
+                  'TELA DO CINEMA',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ),
             ),
             const SizedBox(height: 30),
             Expanded(
               child: GridView.builder(
+                key: const Key('seat_grid'),
                 gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 60, // A poltrona terá no máximo 60 pixels de largura
+                  maxCrossAxisExtent: 60,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 1.0, // Mantém os botões quadrados
+                  childAspectRatio: 1.0,
                 ),
                 itemCount: seats.length,
                 itemBuilder: (context, index) {
@@ -54,11 +65,8 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                     label: 'Assento $seat',
                     hint: isSelected ? 'Selecionado' : 'Disponível para seleção',
                     child: GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          selectedSeat = seat;
-                        });
-                      },
+                      key: Key('seat_$seat'),
+                      onTap: () => setState(() => selectedSeat = seat),
                       child: Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
@@ -82,26 +90,40 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
             if (selectedSeat != null)
               Semantics(
                 liveRegion: true,
-                child: Text('Assento selecionado: $selectedSeat', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.green)),
+                child: Text(
+                  'Assento selecionado: $selectedSeat',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.green,
+                  ),
+                ),
               ),
             const SizedBox(height: 20),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
+                key: const Key('advance_button'),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.blue[900],
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 54),
                 ),
-                onPressed: selectedSeat == null ? null : () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => CheckoutScreen(movieTitle: widget.movieTitle, seat: selectedSeat!),
-                    ),
-                  );
-                },
-                child: const Text('Avançar para o Pagamento', style: TextStyle(fontSize: 16)),
+                onPressed: selectedSeat == null
+                    ? null
+                    : () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => CheckoutScreen(
+                              movieTitle: widget.movieTitle,
+                              seat: selectedSeat!,
+                            ),
+                          ),
+                        );
+                      },
+                child: const Text('Avançar para o Pagamento',
+                    style: TextStyle(fontSize: 16)),
               ),
             ),
           ],

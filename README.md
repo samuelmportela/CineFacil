@@ -3,60 +3,105 @@
 Aplicativo mobile para compra de ingressos de cinema de forma prática e rápida.
 
 ## Sobre o projeto
-O CineFácil permite que usuários consultem filmes em cartaz, visualizem horários, escolham assentos e comprem ingressos e combos diretamente pelo celular, eliminando filas e trazendo comodidade.
+
+O CineFácil permite consultar filmes em cartaz, visualizar detalhes e lançamentos, escolher assentos e gerar um ingresso digital com QR Code, eliminando filas e trazendo comodidade ao usuário.
 
 ## Problema resolvido
-Filas nas bilheterias, incerteza sobre disponibilidade de assentos e falta de integração na compra de ingressos e combos.
+
+Filas nas bilheterias, incerteza sobre disponibilidade de assentos e falta de integração na compra de ingressos.
 
 ## Público-alvo
+
 Frequentadores de cinema que buscam agilidade e praticidade.
 
 ## Tecnologias utilizadas
-- **Mobile:** Flutter
-- **Backend:** Node.js + Express (em desenvolvimento nas próximas etapas)
-- **Banco de dados:** PostgreSQL / MongoDB (em definição)
-- **API externa:** The Movie Database (TMDB)
-- **Autenticação:** JWT
 
-## Funcionalidades implementadas (Etapa 2)
-- **Tela Inicial (Home):** Listagem de filmes em cartaz com dados dinâmicos simulados (*mocks*).
-- **Tela de Detalhes:** Exibição de sinopse, gênero, duração e classificação do filme selecionado.
-- **Seleção de Assentos:** Mapa interativo em grade (GridView) permitindo a escolha manual da poltrona.
-- **Checkout e Confirmação:** Resumo detalhado da compra e diálogo modal de conclusão de pedido com geração de ingresso digital.
+- **Mobile:** Flutter 3.24.4 / Dart 3.5.4
+- **Backend:** Node.js + Express (planejado para as próximas etapas)
+- **API externa:** The Movie Database (TMDB), via HTTPS
+- **Persistência local:** `shared_preferences`
+- **Estado global:** `provider`
+- **HTTP:** `dio` com interceptors
+- **Testes:** `flutter_test`
+- **Qualidade:** `flutter analyze` + `flutter_lints`
 
-## Telas previstas
-- Home com filmes em cartaz
-- Detalhes do filme
-- Seleção de assentos
-- Checkout e pagamento
-- Confirmação com ingresso digital
-- Perfil e histórico
+## Funcionalidades implementadas
 
-## Como executar o projeto
+- **Home:** filmes em cartaz vindos da API do TMDB e cidade detectada por GPS.
+- **Detalhes:** sinopse, nota, data de lançamento e classificação.
+- **Seleção de assentos:** mapa interativo em grade responsiva.
+- **Checkout:** resumo da compra com validação da poltrona.
+- **Ingressos:** lista persistida localmente com QR Code e cancelamento.
+- **Segurança (Etapa 8):** credencial injetada por `--dart-define`, apenas HTTPS e analyse estática.
 
-### Mobile (Flutter)
+## Configuração da chave da API (obrigatório)
+
+A chave do TMDB **não** está no repositório. Informe-a em tempo de compilação:
+
+```sh
 cd src/mobile
 flutter pub get
-flutter run
+flutter run --dart-define=TMDB_API_KEY=SUA_CHAVE_DO_TMDB
+```
 
-### Backend (Node.js)
-cd src/backend
-npm install
-npm run dev
+Para gerar um build de produção:
 
-### Estrutura do projeto
+```sh
+flutter build apk --dart-define=TMDB_API_KEY=SUA_CHAVE_DO_TMDB
+```
+
+Sem a chave, o aplicativo exibe uma mensagem de erro clara na tela inicial em vez de falhar silenciosamente.
+
+## Executando os testes e verificações de qualidade
+
+```sh
+cd src/mobile
+
+# Suíte completa (unitários + widgets)
+flutter test
+
+# Com relatório de cobertura em coverage/lcov.info
+flutter test --coverage
+
+# Análise estática (lint)
+flutter analyze
+```
+
+Documentação detalhada da Etapa 8: [docs/etapa-08.md](docs/etapa-08.md).
+
+## Estrutura do projeto
+
+```
 CineFacil/
 ├── README.md
 ├── docs/
 │   ├── proposta.md
-│   └── etapa-02.md
+│   ├── etapa-02.md ... etapa-08.md
 ├── src/
 │   ├── mobile/
-│   └── backend/
+│   │   ├── lib/
+│   │   │   ├── main.dart
+│   │   │   ├── core/
+│   │   │   │   ├── config/env_config.dart
+│   │   │   │   └── errors/app_exception.dart
+│   │   │   ├── features/
+│   │   │   │   ├── movies/{models,services,screens,widgets}/
+│   │   │   │   ├── tickets/{models,services,providers,screens}/
+│   │   │   │   └── location/services/
+│   │   │   └── navigation/main_screen.dart
+│   │   └── test/{unit,widget}/
+│   └── backend/          # Node.js + Express (planejado)
 └── tests/
+```
+
+## Repositório
+
+https://github.com/samuelmportela/CineFacil
 
 ## Status do projeto
-[Ver documentação da Etapa 5](docs/etapa-05.md)
+
+Etapa 8 concluída — segurança, testes automatizados e qualidade de código. Tags `etapa-01` a `etapa-08` no repositório Git.
 
 ## Disciplina
-Projeto da disciplina Tecnologia de construção de software 2 - PUC GO
+
+Projeto da disciplina Tecnologia de Construção de Software II — PUC GO.

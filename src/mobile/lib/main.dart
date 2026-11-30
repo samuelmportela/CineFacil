@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'screens/main_screen.dart';
 import 'package:provider/provider.dart';
-import 'providers/ticket_provider.dart';
+
+import 'features/tickets/providers/ticket_provider.dart';
+import 'navigation/main_screen.dart';
 
 void main() {
   runApp(
