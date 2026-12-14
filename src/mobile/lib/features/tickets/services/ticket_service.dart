@@ -13,10 +13,14 @@ class TicketService {
   /// Chave única onde a lista serializada é armazenada no dispositivo.
   static const String storageKey = 'meus_ingressos';
 
-  static Future<void> salvarIngresso(Ticket ingresso) async {
+  static Future<void> salvarIngresso(Ticket ingresso) async =>
+      salvarIngressos(<Ticket>[ingresso]);
+
+  /// Salva vários ingressos de uma só vez (compra multi-poltrona).
+  static Future<void> salvarIngressos(List<Ticket> novosIngressos) async {
     final prefs = await SharedPreferences.getInstance();
     final ingressos = prefs.getStringList(storageKey) ?? <String>[];
-    ingressos.add(jsonEncode(ingresso.toJson()));
+    ingressos.addAll(novosIngressos.map((i) => jsonEncode(i.toJson())));
     await prefs.setStringList(storageKey, ingressos);
   }
 

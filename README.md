@@ -23,15 +23,16 @@ Frequentadores de cinema que buscam agilidade e praticidade.
 - **Estado global:** `provider`
 - **HTTP:** `dio` com interceptors
 - **Testes:** `flutter_test`
-- **Qualidade:** `flutter analyze` + `flutter_lints`
+- **Qualidade:** `flutter analyze` + `flutter_lints` (54 testes, ~90% de cobertura)
 
 ## Funcionalidades implementadas
 
 - **Home:** filmes em cartaz vindos da API do TMDB e cidade detectada por GPS.
 - **Detalhes:** sinopse, nota, data de lançamento e classificação.
-- **Seleção de assentos:** mapa interativo em grade responsiva.
-- **Checkout:** resumo da compra com validação da poltrona.
-- **Ingressos:** lista persistida localmente com QR Code e cancelamento.
+- **Seleção de assentos:** mapa interativo com **múltiplas poltronas**; assentos já vendidos ficam cinza e não podem ser comprados.
+- **Combos:** pipoca, refrigerante, chocolate, salgadinho e combo casal após escolher os assentos.
+- **Checkout:** resumo com vários ingressos + combos e revalidação dos assentos antes de pagar.
+- **Ingressos:** um QR Code por poltrona, persistência local e cancelamento.
 - **Segurança (Etapa 8):** credencial injetada por `--dart-define`, apenas HTTPS e analyse estática.
 
 ## Configuração da chave da API (obrigatório)

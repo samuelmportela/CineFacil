@@ -27,11 +27,17 @@ class TicketProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> adicionarIngresso(Ticket ingresso) async {
-    if (!Ticket.isValidSeat(ingresso.seat)) {
-      throw ArgumentError.value(ingresso.seat, 'seat', 'Poltrona inválida.');
+  Future<void> adicionarIngresso(Ticket ingresso) async =>
+      adicionarIngressos(<Ticket>[ingresso]);
+
+  /// Adiciona vários ingressos de uma compra e notifica a UI uma única vez.
+  Future<void> adicionarIngressos(List<Ticket> ingressos) async {
+    for (final ingresso in ingressos) {
+      if (!Ticket.isValidSeat(ingresso.seat)) {
+        throw ArgumentError.value(ingresso.seat, 'seat', 'Poltrona inválida.');
+      }
     }
-    await TicketService.salvarIngresso(ingresso);
+    await TicketService.salvarIngressos(ingressos);
     await carregarIngressos();
   }
 

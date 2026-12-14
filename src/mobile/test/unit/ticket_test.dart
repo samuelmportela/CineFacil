@@ -32,6 +32,21 @@ void main() {
       expect(ticket.purchasedAt, DateTime.fromMillisecondsSinceEpoch(0));
     });
 
+    test('preserves combos when serializing', () {
+      final ticket = Ticket(
+        id: '1',
+        movieTitle: 'Filme Teste',
+        seat: 'A1',
+        purchasedAt: DateTime.parse('2026-01-01T10:00:00.000Z'),
+        combos: <String, int>{'pipoca': 2, 'refrigerante': 1},
+      );
+
+      final restored = Ticket.fromJson(ticket.toJson());
+
+      expect(restored.combos['pipoca'], 2);
+      expect(restored.combos['refrigerante'], 1);
+    });
+
     test('generates the QR Code payload', () {
       final ticket = Ticket(
         id: '1',

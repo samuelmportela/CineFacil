@@ -44,7 +44,7 @@ Nenhuma credencial, token ou chave privada está presente no código-fonte atual
 
 ## 4. Testes automatizados desenvolvidos
 
-Foram escritos **39 testes**, divididos entre testes de unidade (lógica isolada) e testes de componentes/widgets (interface e interação).
+Foram escritos **54 testes**, divididos entre testes de unidade (lógica isolada) e testes de componentes/widgets (interface e interação).
 
 ### Testes de unidade
 
@@ -56,14 +56,17 @@ Foram escritos **39 testes**, divididos entre testes de unidade (lógica isolada
 | `test/unit/ticket_provider_test.dart` | Estado global, contador, notificações e rejeição de poltrona inválida. |
 | `test/unit/tmdb_service_test.dart` | Parser da API com `HttpClientAdapter` falso, injeção de `api_key`/`language` e conversão de erros HTTP em `AppException` — sem acessar a internet. |
 | `test/unit/env_config_test.dart` | Endpoints HTTPS e comportamento da chave ausente. |
+| `test/unit/combo_item_test.dart` | Catálogo de combos, busca por ID, soma de quantidades e formatação de preço. |
+| `test/unit/seat_service_test.dart` | Assentos pré-vendidos, assentos comprados para o mesmo filme e cálculo do total. |
 
 ### Testes de componentes/widgets
 
 | Arquivo | O que valida |
 |---|---|
 | `test/widget/movie_card_test.dart` | Renderização do card e navegação para a tela de detalhes. |
-| `test/widget/seat_selection_screen_test.dart` | Botão desabilitado sem assento, seleção da poltrona e avanço para o checkout. |
-| `test/widget/checkout_screen_test.dart` | Bloqueio de compra sem poltrona e confirmação persistindo o ingresso com diálogo de sucesso. |
+| `test/widget/seat_selection_screen_test.dart` | 48 poltronas, assentos ocupados bloqueados, seleção múltipla e avanço para os combos. |
+| `test/widget/combos_screen_test.dart` | Total inicial, inclusão/remoção de combos e avanço para o checkout. |
+| `test/widget/checkout_screen_test.dart` | Bloqueio sem poltrona, bloqueio de assento já vendido e compra de vários ingressos com combos. |
 | `test/widget/tickets_screen_test.dart` | Lista de ingressos, estado vazio e cancelamento. |
 | `test/widget/home_screen_test.dart` | Loading, cidade, lista da API, erro, catálogo vazio e contador global (serviços injetados, sem GPS/rede reais). |
 | `test/widget/main_screen_test.dart` | Navegação entre as abas "Em Cartaz" e "Ingressos". |
@@ -79,12 +82,12 @@ Comando: `flutter test --coverage`
 Trecho real da saída:
 
 ```text
-00:18 +38: /home/samuel/CineFacil/src/mobile/test/widget/movie_card_test.dart: tapping the card opens the detail screen
-00:18 +39: /home/samuel/CineFacil/src/mobile/test/widget/seat_selection_screen_test.dart: selects a seat and navigates to checkout
-00:18 +39: All tests passed!
+00:18 +52: /home/samuel/CineFacil/src/mobile/test/widget/movie_card_test.dart: tapping the card opens the detail screen
+00:19 +54: /home/samuel/CineFacil/src/mobile/test/widget/seat_selection_screen_test.dart: selects several seats and opens the combos screen
+00:19 +54: All tests passed!
 ```
 
-Cobertura calculada a partir de `coverage/lcov.info`: **89,37% das linhas** (328 de 367), acima do mínimo de 70% solicitado.
+Cobertura calculada a partir de `coverage/lcov.info`: **90,25% das linhas** (472 de 523), acima do mínimo de 70% solicitado.
 
 | Arquivo | Linhas cobertas | Cobertura |
 |---|---:|---:|
@@ -96,14 +99,17 @@ Cobertura calculada a partir de `coverage/lcov.info`: **89,37% das linhas** (328
 | `lib/features/movies/screens/movie_detail_screen.dart` | 26/34 | 76,5% |
 | `lib/features/movies/services/tmdb_service.dart` | 20/24 | 83,3% |
 | `lib/features/movies/widgets/movie_card.dart` | 15/17 | 88,2% |
-| `lib/features/tickets/models/ticket.dart` | 16/16 | 100,0% |
-| `lib/features/tickets/providers/ticket_provider.dart` | 19/19 | 100,0% |
-| `lib/features/tickets/screens/checkout_screen.dart` | 41/49 | 83,7% |
-| `lib/features/tickets/screens/seat_selection_screen.dart` | 53/53 | 100,0% |
-| `lib/features/tickets/screens/tickets_screen.dart` | 27/27 | 100,0% |
-| `lib/features/tickets/services/ticket_service.dart` | 28/29 | 96,6% |
+| `lib/features/tickets/models/combo_item.dart` | 10/10 | 100,0% |
+| `lib/features/tickets/models/ticket.dart` | 23/24 | 95,8% |
+| `lib/features/tickets/providers/ticket_provider.dart` | 22/22 | 100,0% |
+| `lib/features/tickets/screens/checkout_screen.dart` | 68/76 | 89,5% |
+| `lib/features/tickets/screens/combos_screen.dart` | 67/67 | 100,0% |
+| `lib/features/tickets/screens/seat_selection_screen.dart` | 70/71 | 98,6% |
+| `lib/features/tickets/screens/tickets_screen.dart` | 30/39 | 76,9% |
+| `lib/features/tickets/services/seat_service.dart` | 8/9 | 88,9% |
+| `lib/features/tickets/services/ticket_service.dart` | 30/31 | 96,8% |
 | `lib/navigation/main_screen.dart` | 14/14 | 100,0% |
-| **Total** | **328/367** | **89,37%** |
+| **Total** | **472/523** | **90,25%** |
 
 O módulo de geolocalização é o único com cobertura baixa porque depende de permissões e sensores do dispositivo; ele é substituído por um dublê nos testes de widget da tela inicial.
 

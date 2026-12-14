@@ -38,6 +38,18 @@ void main() {
     expect(notifications, greaterThan(0));
   });
 
+  test('adding several tickets at once updates the count', () async {
+    final provider = TicketProvider();
+    await provider.carregarIngressos();
+
+    await provider.adicionarIngressos(<Ticket>[
+      _ticket(id: '1', seat: 'A1'),
+      _ticket(id: '2', seat: 'A2'),
+    ]);
+
+    expect(provider.totalIngressos, 2);
+  });
+
   test('removing a ticket updates the shared state', () async {
     final provider = TicketProvider();
     await provider.carregarIngressos();

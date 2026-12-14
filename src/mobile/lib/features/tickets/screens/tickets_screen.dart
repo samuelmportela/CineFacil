@@ -2,7 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+import '../models/combo_item.dart';
 import '../providers/ticket_provider.dart';
+
+String _descreverCombos(Map<String, int> combos) {
+  final partes = <String>[];
+  for (final item in ComboItem.itens) {
+    final quantidade = combos[item.id] ?? 0;
+    if (quantidade > 0) partes.add('${quantidade}x ${item.name}');
+  }
+  return partes.join(', ');
+}
 
 /// Lista dos ingressos digitais salvos no dispositivo.
 class TicketsScreen extends StatelessWidget {
@@ -45,6 +55,18 @@ class TicketsScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text('Poltrona: ${ingresso.seat}',
                           style: const TextStyle(fontSize: 16)),
+                      if (ingresso.combos.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(
+                            'Combos: ${_descreverCombos(ingresso.combos)}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: Colors.green,
+                            ),
+                          ),
+                        ),
                       const SizedBox(height: 16),
                       QrImageView(
                         data: ingresso.qrData,

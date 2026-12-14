@@ -7,20 +7,38 @@ class Ticket {
     required this.movieTitle,
     required this.seat,
     required this.purchasedAt,
+    this.combos = const <String, int>{},
   });
+
+  /// Preço de um ingresso (sem combos).
+  static const double precoIngresso = 30.0;
 
   final String id;
   final String movieTitle;
   final String seat;
   final DateTime purchasedAt;
 
+  /// Quantidades de combos compradas junto com este ingresso (`id -> qtd`).
+  final Map<String, int> combos;
+
   factory Ticket.fromJson(Map<String, dynamic> json) {
+    final rawCombos = json['combos'];
+    final combos = <String, int>{};
+    if (rawCombos is Map) {
+      rawCombos.forEach((key, value) {
+        combos[key.toString()] = value is num
+            ? value.toInt()
+            : int.tryParse(value.toString()) ?? 0;
+      });
+    }
+
     return Ticket(
       id: json['id']?.toString() ?? '',
       movieTitle: json['movieTitle']?.toString() ?? 'Filme desconhecido',
       seat: json['seat']?.toString() ?? '',
       purchasedAt: DateTime.tryParse(json['date']?.toString() ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
+      combos: combos,
     );
   }
 
@@ -29,6 +47,7 @@ class Ticket {
         'movieTitle': movieTitle,
         'seat': seat,
         'date': purchasedAt.toIso8601String(),
+        'combos': combos,
       };
 
   /// Conteúdo codificado no QR Code do ingresso.
