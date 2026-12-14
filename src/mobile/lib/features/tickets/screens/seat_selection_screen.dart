@@ -14,11 +14,21 @@ class SeatSelectionScreen extends StatefulWidget {
 
 class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
   String? selectedSeat;
-  final List<String> seats = const [
-    'A1', 'A2', 'A3',
-    'B1', 'B2', 'B3',
-    'C1', 'C2', 'C3',
-  ];
+
+  /// 8 fileiras (A-H) com 6 poltronas cada = 48 assentos.
+  static const int _rows = 8;
+  static const int _seatsPerRow = 6;
+
+  /// Poltronas já vendidas, exibidas em cinza e não selecionáveis.
+  static const Set<String> _occupied = <String>{
+    'A3', 'B2', 'C5', 'D1', 'D6', 'E4', 'F2', 'G6', 'H3',
+  };
+
+  List<String> get seats => [
+        for (var row = 0; row < _rows; row++)
+          for (var seat = 1; seat <= _seatsPerRow; seat++)
+            '${String.fromCharCode(65 + row)}$seat',
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +39,7 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
         foregroundColor: Colors.white,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(20.0),
+        padding: const EdgeInsets.all(16.0),
         child: Column(
           children: [
             Semantics(
@@ -45,40 +55,59 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                 ),
               ),
             ),
-            const SizedBox(height: 30),
+            const SizedBox(height: 16),
             Expanded(
               child: GridView.builder(
                 key: const Key('seat_grid'),
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 60,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
+                // Colunas fixas: a fileira sempre alinhada em qualquer celular.
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 6,
+                  crossAxisSpacing: 8,
+                  mainAxisSpacing: 8,
                   childAspectRatio: 1.0,
                 ),
                 itemCount: seats.length,
                 itemBuilder: (context, index) {
                   final seat = seats[index];
+                  final isOccupied = _occupied.contains(seat);
                   final isSelected = selectedSeat == seat;
+
+                  final color = isOccupied
+                      ? Colors.grey[400]
+                      : isSelected
+                          ? Colors.green
+                          : Colors.blue[200];
 
                   return Semantics(
                     button: true,
+                    enabled: !isOccupied,
                     label: 'Assento $seat',
-                    hint: isSelected ? 'Selecionado' : 'Disponível para seleção',
+                    hint: isOccupied
+                        ? 'Ocupado'
+                        : isSelected
+                            ? 'Selecionado'
+                            : 'Disponível para seleção',
                     child: GestureDetector(
                       key: Key('seat_$seat'),
-                      onTap: () => setState(() => selectedSeat = seat),
+                      onTap: isOccupied
+                          ? null
+                          : () => setState(() => selectedSeat = seat),
                       child: Container(
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: isSelected ? Colors.green : Colors.blue[200],
+                          color: color,
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           seat,
                           style: TextStyle(
-                            color: isSelected ? Colors.white : Colors.black,
+                            color: isOccupied
+                                ? Colors.grey[700]
+                                : isSelected
+                                    ? Colors.white
+                                    : Colors.black,
                             fontWeight: FontWeight.bold,
-                            fontSize: 18,
+                            fontSize: 15,
                           ),
                         ),
                       ),
@@ -99,7 +128,7 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                   ),
                 ),
               ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 12),
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(

@@ -44,7 +44,7 @@ Nenhuma credencial, token ou chave privada está presente no código-fonte atual
 
 ## 4. Testes automatizados desenvolvidos
 
-Foram escritos **38 testes**, divididos entre testes de unidade (lógica isolada) e testes de componentes/widgets (interface e interação).
+Foram escritos **39 testes**, divididos entre testes de unidade (lógica isolada) e testes de componentes/widgets (interface e interação).
 
 ### Testes de unidade
 
@@ -79,11 +79,12 @@ Comando: `flutter test --coverage`
 Trecho real da saída:
 
 ```text
-00:20 +38: /home/samuel/CineFacil/src/mobile/test/widget/movie_card_test.dart: tapping the card opens the detail screen
-00:20 +38: All tests passed!
+00:18 +38: /home/samuel/CineFacil/src/mobile/test/widget/movie_card_test.dart: tapping the card opens the detail screen
+00:18 +39: /home/samuel/CineFacil/src/mobile/test/widget/seat_selection_screen_test.dart: selects a seat and navigates to checkout
+00:18 +39: All tests passed!
 ```
 
-Cobertura calculada a partir de `coverage/lcov.info`: **89,17% das linhas** (321 de 360), acima do mínimo de 70% solicitado.
+Cobertura calculada a partir de `coverage/lcov.info`: **89,37% das linhas** (328 de 367), acima do mínimo de 70% solicitado.
 
 | Arquivo | Linhas cobertas | Cobertura |
 |---|---:|---:|
@@ -98,11 +99,11 @@ Cobertura calculada a partir de `coverage/lcov.info`: **89,17% das linhas** (321
 | `lib/features/tickets/models/ticket.dart` | 16/16 | 100,0% |
 | `lib/features/tickets/providers/ticket_provider.dart` | 19/19 | 100,0% |
 | `lib/features/tickets/screens/checkout_screen.dart` | 41/49 | 83,7% |
-| `lib/features/tickets/screens/seat_selection_screen.dart` | 46/46 | 100,0% |
+| `lib/features/tickets/screens/seat_selection_screen.dart` | 53/53 | 100,0% |
 | `lib/features/tickets/screens/tickets_screen.dart` | 27/27 | 100,0% |
 | `lib/features/tickets/services/ticket_service.dart` | 28/29 | 96,6% |
 | `lib/navigation/main_screen.dart` | 14/14 | 100,0% |
-| **Total** | **321/360** | **89,17%** |
+| **Total** | **328/367** | **89,37%** |
 
 O módulo de geolocalização é o único com cobertura baixa porque depende de permissões e sensores do dispositivo; ele é substituído por um dublê nos testes de widget da tela inicial.
 

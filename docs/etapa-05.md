@@ -18,7 +18,7 @@ O fluxo implementado permite a jornada completa de compra de um ingresso de cine
 * Persistência de dados locais da Etapa 4 (`shared_preferences`).
 * Navegação em Pilha (Stack) e em Abas (BottomNavigationBar).
 * Componentização de UI (criação do `MovieCard` isolado).
-* Grade responsiva de assentos (`SliverGridDelegateWithMaxCrossAxisExtent`).
+* Grade de assentos com colunas fixas (`SliverGridDelegateWithFixedCrossAxisCount`), garantindo fileiras alinhadas em qualquer largura de tela.
 
 ## Tratamento de Entradas Inválidas
 Foi implementada uma trava de segurança na `CheckoutScreen`. Se a variável `seat` estiver vazia ou com o valor padrão "Nenhum assento selecionado", o botão "Confirmar Compra" aborta a execução imediatamente (usando `return`) antes de salvar qualquer dado.
