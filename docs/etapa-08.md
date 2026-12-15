@@ -143,7 +143,7 @@ No issues found! (ran in 3.2s)
 - Serviços e provider recebem dependências por construtor, permitindo testes sem rede, GPS ou banco real.
 - Remoção de código morto (`lib/mocks/movies_mock.dart`) e de imports não utilizados.
 - Isolamento do plugin de localização: a interface `LocationService` não importa plugins, e a implementação real (`DeviceLocationService`) fica em arquivo separado, carregado apenas pelo `main.dart`.
-- Compatibilidade Android: `geolocator_android` fixado em `4.6.1` via `dependency_overrides`. As versões 4.6.2 e 5.x exigem Flutter 3.27+ (`Color.toARGB32` e propriedades do Gradle), enquanto o projeto usa Flutter 3.24.4.
+- Compatibilidade Android: `geolocator_android` fixado em `4.6.1` e `package_info_plus` em `8.3.1` via `dependency_overrides`. As versões mais novas exigem Flutter 3.27+ (`Color.toARGB32` e propriedades do Gradle), enquanto o projeto usa Flutter 3.24.4.
 
 ---
 

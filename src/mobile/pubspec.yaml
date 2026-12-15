@@ -57,6 +57,7 @@ dev_dependencies:
 # Color.toARGB32 (Flutter 3.27+). Este projeto usa Flutter 3.24.4.
 dependency_overrides:
   geolocator_android: 4.6.1
+  package_info_plus: 8.3.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
