@@ -87,13 +87,13 @@ Trecho real da saída:
 00:19 +54: All tests passed!
 ```
 
-Cobertura calculada a partir de `coverage/lcov.info`: **90,25% das linhas** (472 de 523), acima do mínimo de 70% solicitado.
+Cobertura calculada a partir de `coverage/lcov.info`: **92,75% das linhas** (473 de 510), acima do mínimo de 70% solicitado.
 
 | Arquivo | Linhas cobertas | Cobertura |
 |---|---:|---:|
 | `lib/core/config/env_config.dart` | 3/4 | 75,0% |
 | `lib/core/errors/app_exception.dart` | 3/3 | 100,0% |
-| `lib/features/location/services/location_service.dart` | 1/16 | 6,2% |
+| `lib/features/location/services/location_service.dart` | 2/3 | 66,7% |
 | `lib/features/movies/models/movie.dart` | 20/20 | 100,0% |
 | `lib/features/movies/screens/home_screen.dart` | 42/42 | 100,0% |
 | `lib/features/movies/screens/movie_detail_screen.dart` | 26/34 | 76,5% |
@@ -109,9 +109,9 @@ Cobertura calculada a partir de `coverage/lcov.info`: **90,25% das linhas** (472
 | `lib/features/tickets/services/seat_service.dart` | 8/9 | 88,9% |
 | `lib/features/tickets/services/ticket_service.dart` | 30/31 | 96,8% |
 | `lib/navigation/main_screen.dart` | 14/14 | 100,0% |
-| **Total** | **472/523** | **90,25%** |
+| **Total** | **473/510** | **92,75%** |
 
-O módulo de geolocalização é o único com cobertura baixa porque depende de permissões e sensores do dispositivo; ele é substituído por um dublê nos testes de widget da tela inicial.
+O contrato de localização tem a menor cobertura porque a implementação real depende de permissões e sensores do dispositivo; ela fica isolada em `device_location_service.dart` e é substituída por um dublê nos testes de widget da tela inicial.
 
 ---
 
@@ -142,7 +142,8 @@ No issues found! (ran in 3.2s)
 - Modelos tipados (`Movie`, `Ticket`) retiram das telas a conversão de JSON e as verificações de nulidade.
 - Serviços e provider recebem dependências por construtor, permitindo testes sem rede, GPS ou banco real.
 - Remoção de código morto (`lib/mocks/movies_mock.dart`) e de imports não utilizados.
-- Correção de compatibilidade de dependência: `geolocator_android` fixado em `4.6.2` via `dependency_overrides`, pois a versão 5.x usa `Color.toARGB32()` (disponível apenas a partir do Flutter 3.27) e o projeto usa Flutter 3.24.4.
+- Isolamento do plugin de localização: a interface `LocationService` não importa plugins, e a implementação real (`DeviceLocationService`) fica em arquivo separado, carregado apenas pelo `main.dart`.
+- Compatibilidade Android: `geolocator_android` fixado em `4.6.1` via `dependency_overrides`. As versões 4.6.2 e 5.x exigem Flutter 3.27+ (`Color.toARGB32` e propriedades do Gradle), enquanto o projeto usa Flutter 3.24.4.
 
 ---
 

@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _buscarLocalizacao() async {
-    final service = widget._locationService ?? const LocationService();
+    final service = widget._locationService ?? const FallbackLocationService();
     final cidade = await service.obterCidadeAtual();
     if (mounted) setState(() => _cidadeAtual = cidade);
   }

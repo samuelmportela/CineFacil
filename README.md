@@ -23,7 +23,7 @@ Frequentadores de cinema que buscam agilidade e praticidade.
 - **Estado global:** `provider`
 - **HTTP:** `dio` com interceptors
 - **Testes:** `flutter_test`
-- **Qualidade:** `flutter analyze` + `flutter_lints` (54 testes, ~90% de cobertura)
+- **Qualidade:** `flutter analyze` + `flutter_lints` (54 testes, ~92% de cobertura)
 
 ## Funcionalidades implementadas
 

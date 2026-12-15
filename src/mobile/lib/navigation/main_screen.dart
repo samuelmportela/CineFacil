@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../features/location/services/location_service.dart';
 import '../features/movies/screens/home_screen.dart';
 import '../features/tickets/screens/tickets_screen.dart';
 
@@ -7,10 +8,15 @@ import '../features/tickets/screens/tickets_screen.dart';
 ///
 /// A tela inicial pode ser substituída nos testes para evitar chamadas de rede.
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key, Widget? homeScreen})
-      : _homeScreen = homeScreen;
+  const MainScreen({
+    super.key,
+    Widget? homeScreen,
+    LocationService? locationService,
+  })  : _homeScreen = homeScreen,
+        _locationService = locationService;
 
   final Widget? _homeScreen;
+  final LocationService? _locationService;
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -26,7 +32,7 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      widget._homeScreen ?? const HomeScreen(),
+      widget._homeScreen ?? HomeScreen(locationService: widget._locationService),
       const TicketsScreen(),
     ];
 

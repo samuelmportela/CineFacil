@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'features/location/services/device_location_service.dart';
 import 'features/tickets/providers/ticket_provider.dart';
 import 'navigation/main_screen.dart';
 
@@ -25,7 +26,7 @@ class CineFacilApp extends StatelessWidget {
         primarySwatch: Colors.blue,
         scaffoldBackgroundColor: Colors.grey[100],
       ),
-      home: const MainScreen(),
+      home: const MainScreen(locationService: DeviceLocationService()),
     );
   }
 }
