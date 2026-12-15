@@ -11,10 +11,12 @@ class CombosScreen extends StatefulWidget {
     super.key,
     required this.movieTitle,
     required this.seats,
+    this.session = '',
   });
 
   final String movieTitle;
   final List<String> seats;
+  final String session;
 
   @override
   State<CombosScreen> createState() => _CombosScreenState();
@@ -157,6 +159,7 @@ class _CombosScreenState extends State<CombosScreen> {
                             seats: widget.seats,
                             combos: Map<String, int>.from(_quantidades),
                             total: _total,
+                            session: widget.session,
                           ),
                         ),
                       );

@@ -13,6 +13,7 @@ class Movie {
     required this.voteAverage,
     required this.releaseDate,
     required this.adult,
+    required this.genreIds,
   });
 
   final int id;
@@ -22,6 +23,7 @@ class Movie {
   final double voteAverage;
   final String releaseDate;
   final bool adult;
+  final List<int> genreIds;
 
   factory Movie.fromTmdb(Map<String, dynamic> json) {
     return Movie(
@@ -32,6 +34,10 @@ class Movie {
       voteAverage: (json['vote_average'] as num?)?.toDouble() ?? 0.0,
       releaseDate: json['release_date'] as String? ?? '',
       adult: json['adult'] as bool? ?? false,
+      genreIds: (json['genre_ids'] as List<dynamic>?)
+              ?.map((id) => (id as num).toInt())
+              .toList() ??
+          <int>[],
     );
   }
 

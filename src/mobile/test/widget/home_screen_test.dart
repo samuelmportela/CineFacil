@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobile/core/errors/app_exception.dart';
 import 'package:mobile/features/location/services/location_service.dart';
+import 'package:mobile/features/movies/models/genre.dart';
 import 'package:mobile/features/movies/models/movie.dart';
 import 'package:mobile/features/movies/screens/home_screen.dart';
 import 'package:mobile/features/movies/services/tmdb_service.dart';
@@ -21,6 +22,12 @@ class FakeTmdbService extends TmdbService {
     if (erro != null) throw erro!;
     return filmes ?? <Movie>[];
   }
+
+  @override
+  Future<List<Genre>> obterGeneros() async => const <Genre>[
+        Genre(id: 28, name: 'Ação'),
+        Genre(id: 35, name: 'Comédia'),
+      ];
 }
 
 class FakeLocationService extends LocationService {
@@ -104,5 +111,58 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1'), findsOneWidget);
+  });
+
+  testWidgets('search filters the movie list by title', (tester) async {
+    final acao = Movie.fromTmdb(<String, dynamic>{
+      'id': 1,
+      'title': 'Filme de Ação',
+      'genre_ids': <int>[28],
+    });
+    final comedia = Movie.fromTmdb(<String, dynamic>{
+      'id': 2,
+      'title': 'Filme de Comédia',
+      'genre_ids': <int>[35],
+    });
+
+    await tester.pumpWidget(_wrap(HomeScreen(
+      tmdbService: FakeTmdbService(filmes: <Movie>[acao, comedia]),
+      locationService: const FakeLocationService('Goiânia'),
+    )));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Filme de Ação'), findsOneWidget);
+    expect(find.text('Filme de Comédia'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('search_field')), 'comédia');
+    await tester.pump();
+
+    expect(find.text('Filme de Comédia'), findsOneWidget);
+    expect(find.text('Filme de Ação'), findsNothing);
+  });
+
+  testWidgets('genre chip filters the movie list', (tester) async {
+    final acao = Movie.fromTmdb(<String, dynamic>{
+      'id': 1,
+      'title': 'Filme de Ação',
+      'genre_ids': <int>[28],
+    });
+    final comedia = Movie.fromTmdb(<String, dynamic>{
+      'id': 2,
+      'title': 'Filme de Comédia',
+      'genre_ids': <int>[35],
+    });
+
+    await tester.pumpWidget(_wrap(HomeScreen(
+      tmdbService: FakeTmdbService(filmes: <Movie>[acao, comedia]),
+      locationService: const FakeLocationService('Goiânia'),
+    )));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Ação'));
+    await tester.pump();
+
+    expect(find.text('Filme de Ação'), findsOneWidget);
+    expect(find.text('Filme de Comédia'), findsNothing);
   });
 }

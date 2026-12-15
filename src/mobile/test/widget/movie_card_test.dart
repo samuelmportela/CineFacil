@@ -4,7 +4,7 @@ import 'package:mobile/features/movies/models/movie.dart';
 import 'package:mobile/features/movies/widgets/movie_card.dart';
 
 Movie _movie() => Movie.fromTmdb(<String, dynamic>{
-      'id': 1,
+      'id': 0, // evita buscar detalhes na API durante o teste
       'title': 'Filme do Card',
       'overview': 'Sinopse de teste.',
       'vote_average': 7.0,

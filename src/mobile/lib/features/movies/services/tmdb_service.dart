@@ -3,7 +3,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../core/config/env_config.dart';
 import '../../../core/errors/app_exception.dart';
+import '../models/genre.dart';
 import '../models/movie.dart';
+import '../models/movie_details.dart';
 
 /// Cliente HTTP do catálogo de filmes (API REST do TMDB).
 ///
@@ -71,6 +73,44 @@ class TmdbService {
       rethrow;
     } catch (e) {
       throw const AppException('Erro de conexão ou timeout ao consultar filmes.');
+    }
+  }
+
+  /// Lista de gêneros oficiais do TMDB, usada nos filtros da tela inicial.
+  Future<List<Genre>> obterGeneros() async {
+    try {
+      final response = await _dio.get<dynamic>('/genre/movie/list');
+      final data = response.data as Map<String, dynamic>? ?? <String, dynamic>{};
+      final genres = data['genres'] as List<dynamic>? ?? <dynamic>[];
+      return genres.whereType<Map<String, dynamic>>().map(Genre.fromTmdb).toList();
+    } on DioException catch (e) {
+      if (e.error is AppException) throw e.error!;
+      throw const AppException('Falha ao carregar os gêneros.');
+    } on AppException {
+      rethrow;
+    } catch (e) {
+      throw const AppException('Erro de conexão ao consultar gêneros.');
+    }
+  }
+
+  /// Detalhes complementares: trailer e elenco em uma única requisição.
+  Future<MovieDetails> obterDetalhesFilme(int movieId) async {
+    try {
+      final response = await _dio.get<dynamic>(
+        '/movie/$movieId',
+        queryParameters: const <String, dynamic>{
+          'append_to_response': 'credits,videos',
+        },
+      );
+      final data = response.data as Map<String, dynamic>? ?? <String, dynamic>{};
+      return MovieDetails.fromTmdb(data);
+    } on DioException catch (e) {
+      if (e.error is AppException) throw e.error!;
+      throw const AppException('Falha ao carregar os detalhes do filme.');
+    } on AppException {
+      rethrow;
+    } catch (e) {
+      throw const AppException('Erro de conexão ao consultar detalhes.');
     }
   }
 }

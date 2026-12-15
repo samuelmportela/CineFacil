@@ -44,13 +44,14 @@ Nenhuma credencial, token ou chave privada está presente no código-fonte atual
 
 ## 4. Testes automatizados desenvolvidos
 
-Foram escritos **54 testes**, divididos entre testes de unidade (lógica isolada) e testes de componentes/widgets (interface e interação).
+Foram escritos **62 testes**, divididos entre testes de unidade (lógica isolada) e testes de componentes/widgets (interface e interação).
 
 ### Testes de unidade
 
 | Arquivo | O que valida |
 |---|---|
-| `test/unit/movie_test.dart` | Conversão do JSON do TMDB, valores padrão, URLs HTTPS dos pôsteres e formatação de rótulos. |
+| `test/unit/movie_test.dart` | Conversão do JSON do TMDB, gêneros, valores padrão, URLs HTTPS dos pôsteres e formatação de rótulos. |
+| `test/unit/movie_details_test.dart` | Extração do trailer do YouTube e do elenco, incluindo o caso sem dados. |
 | `test/unit/ticket_test.dart` | Serialização/-desserialização, conteúdo do QR Code e validação de poltrona. |
 | `test/unit/ticket_service_test.dart` | CRUD local com `SharedPreferences` mockado (salvar, listar, remover, atualizar). |
 | `test/unit/ticket_provider_test.dart` | Estado global, contador, notificações e rejeição de poltrona inválida. |
@@ -68,7 +69,8 @@ Foram escritos **54 testes**, divididos entre testes de unidade (lógica isolada
 | `test/widget/combos_screen_test.dart` | Total inicial, inclusão/remoção de combos e avanço para o checkout. |
 | `test/widget/checkout_screen_test.dart` | Bloqueio sem poltrona, bloqueio de assento já vendido e compra de vários ingressos com combos. |
 | `test/widget/tickets_screen_test.dart` | Lista de ingressos, estado vazio e cancelamento. |
-| `test/widget/home_screen_test.dart` | Loading, cidade, lista da API, erro, catálogo vazio e contador global (serviços injetados, sem GPS/rede reais). |
+| `test/widget/home_screen_test.dart` | Loading, cidade, busca por título, filtro por gênero, erro, catálogo vazio e contador global (serviços injetados). |
+| `test/widget/movie_detail_screen_test.dart` | Sessões (dia/horário), trailer, elenco e repasse da sessão escolhida para a tela de assentos. |
 | `test/widget/main_screen_test.dart` | Navegação entre as abas "Em Cartaz" e "Ingressos". |
 
 As dependências externas foram isoladas com mocks: `SharedPreferences.setMockInitialValues`, um `HttpClientAdapter` falso no Dio e subclasses `FakeTmdbService`/`FakeLocationService` injetadas na `HomeScreen`. Os testes seguem o padrão **Arrange–Act–Assert**.
@@ -82,34 +84,36 @@ Comando: `flutter test --coverage`
 Trecho real da saída:
 
 ```text
-00:18 +52: /home/samuel/CineFacil/src/mobile/test/widget/movie_card_test.dart: tapping the card opens the detail screen
-00:19 +54: /home/samuel/CineFacil/src/mobile/test/widget/seat_selection_screen_test.dart: selects several seats and opens the combos screen
-00:19 +54: All tests passed!
+00:20 +61: /home/samuel/CineFacil/src/mobile/test/widget/movie_card_test.dart: tapping the card opens the detail screen
+00:20 +62: /home/samuel/CineFacil/src/mobile/test/widget/seat_selection_screen_test.dart: selects several seats and opens the combos screen
+00:20 +62: All tests passed!
 ```
 
-Cobertura calculada a partir de `coverage/lcov.info`: **92,75% das linhas** (473 de 510), acima do mínimo de 70% solicitado.
+Cobertura calculada a partir de `coverage/lcov.info`: **91,86% das linhas** (621 de 676), acima do mínimo de 70% solicitado.
 
 | Arquivo | Linhas cobertas | Cobertura |
 |---|---:|---:|
 | `lib/core/config/env_config.dart` | 3/4 | 75,0% |
 | `lib/core/errors/app_exception.dart` | 3/3 | 100,0% |
 | `lib/features/location/services/location_service.dart` | 2/3 | 66,7% |
-| `lib/features/movies/models/movie.dart` | 20/20 | 100,0% |
-| `lib/features/movies/screens/home_screen.dart` | 42/42 | 100,0% |
-| `lib/features/movies/screens/movie_detail_screen.dart` | 26/34 | 76,5% |
-| `lib/features/movies/services/tmdb_service.dart` | 20/24 | 83,3% |
+| `lib/features/movies/models/genre.dart` | 4/4 | 100,0% |
+| `lib/features/movies/models/movie.dart` | 24/24 | 100,0% |
+| `lib/features/movies/models/movie_details.dart` | 21/22 | 95,5% |
+| `lib/features/movies/screens/home_screen.dart` | 72/74 | 97,3% |
+| `lib/features/movies/screens/movie_detail_screen.dart` | 89/101 | 88,1% |
+| `lib/features/movies/services/tmdb_service.dart` | 29/40 | 72,5% |
 | `lib/features/movies/widgets/movie_card.dart` | 15/17 | 88,2% |
 | `lib/features/tickets/models/combo_item.dart` | 10/10 | 100,0% |
-| `lib/features/tickets/models/ticket.dart` | 23/24 | 95,8% |
+| `lib/features/tickets/models/ticket.dart` | 25/26 | 96,2% |
 | `lib/features/tickets/providers/ticket_provider.dart` | 22/22 | 100,0% |
-| `lib/features/tickets/screens/checkout_screen.dart` | 68/76 | 89,5% |
-| `lib/features/tickets/screens/combos_screen.dart` | 67/67 | 100,0% |
-| `lib/features/tickets/screens/seat_selection_screen.dart` | 70/71 | 98,6% |
-| `lib/features/tickets/screens/tickets_screen.dart` | 30/39 | 76,9% |
+| `lib/features/tickets/screens/checkout_screen.dart` | 73/82 | 89,0% |
+| `lib/features/tickets/screens/combos_screen.dart` | 68/68 | 100,0% |
+| `lib/features/tickets/screens/seat_selection_screen.dart` | 78/79 | 98,7% |
+| `lib/features/tickets/screens/tickets_screen.dart` | 31/43 | 72,1% |
 | `lib/features/tickets/services/seat_service.dart` | 8/9 | 88,9% |
 | `lib/features/tickets/services/ticket_service.dart` | 30/31 | 96,8% |
 | `lib/navigation/main_screen.dart` | 14/14 | 100,0% |
-| **Total** | **473/510** | **92,75%** |
+| **Total** | **621/676** | **91,86%** |
 
 O contrato de localização tem a menor cobertura porque a implementação real depende de permissões e sensores do dispositivo; ela fica isolada em `device_location_service.dart` e é substituída por um dublê nos testes de widget da tela inicial.
 

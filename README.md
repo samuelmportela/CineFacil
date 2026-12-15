@@ -23,12 +23,12 @@ Frequentadores de cinema que buscam agilidade e praticidade.
 - **Estado global:** `provider`
 - **HTTP:** `dio` com interceptors
 - **Testes:** `flutter_test`
-- **Qualidade:** `flutter analyze` + `flutter_lints` (54 testes, ~92% de cobertura)
+- **Qualidade:** `flutter analyze` + `flutter_lints` (62 testes, ~92% de cobertura)
 
 ## Funcionalidades implementadas
 
-- **Home:** filmes em cartaz vindos da API do TMDB e cidade detectada por GPS.
-- **Detalhes:** sinopse, nota, data de lançamento e classificação.
+- **Home:** filmes em cartaz vindos da API do TMDB, **busca por título**, **filtro por gênero** e cidade detectada por GPS.
+- **Detalhes:** sinopse, nota, data de lançamento, classificação, **seleção de sessão (dia/horário)**, **trailer e elenco reais do TMDB**.
 - **Seleção de assentos:** mapa interativo com **múltiplas poltronas**; assentos já vendidos ficam cinza e não podem ser comprados.
 - **Combos:** pipoca, refrigerante, chocolate, salgadinho e combo casal após escolher os assentos.
 - **Checkout:** resumo com vários ingressos + combos e revalidação dos assentos antes de pagar.

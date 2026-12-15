@@ -55,6 +55,17 @@ class TicketsScreen extends StatelessWidget {
                       const SizedBox(height: 8),
                       Text('Poltrona: ${ingresso.seat}',
                           style: const TextStyle(fontSize: 16)),
+                      if (ingresso.session.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            'Sessão: ${ingresso.session}',
+                            style: const TextStyle(
+                              fontSize: 13,
+                              color: Colors.blue,
+                            ),
+                          ),
+                        ),
                       if (ingresso.combos.isNotEmpty)
                         Padding(
                           padding: const EdgeInsets.only(top: 8),

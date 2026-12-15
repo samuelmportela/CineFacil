@@ -15,12 +15,14 @@ class CheckoutScreen extends StatelessWidget {
     required this.seats,
     required this.combos,
     required this.total,
+    this.session = '',
   });
 
   final String movieTitle;
   final List<String> seats;
   final Map<String, int> combos;
   final double total;
+  final String session;
 
   String get _combosResumo {
     final partes = <String>[];
@@ -69,6 +71,11 @@ class CheckoutScreen extends StatelessWidget {
                           const SizedBox(height: 8),
                           Text('Assentos: ${seats.join(', ')}',
                               style: const TextStyle(fontSize: 16)),
+                          if (session.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            Text('Sessão: $session',
+                                style: const TextStyle(fontSize: 16)),
+                          ],
                           const SizedBox(height: 8),
                           Text('Combos: $_combosResumo',
                               style: const TextStyle(fontSize: 16)),
@@ -157,6 +164,7 @@ class CheckoutScreen extends StatelessWidget {
                         seat: seats[i],
                         purchasedAt: agora,
                         combos: Map<String, int>.from(combos),
+                        session: session,
                       ),
                   ];
 

@@ -5,9 +5,14 @@ import 'combos_screen.dart';
 
 /// Mapa interativo da sala com seleção de uma ou mais poltronas.
 class SeatSelectionScreen extends StatefulWidget {
-  const SeatSelectionScreen({super.key, required this.movieTitle});
+  const SeatSelectionScreen({
+    super.key,
+    required this.movieTitle,
+    this.session = '',
+  });
 
   final String movieTitle;
+  final String session;
 
   @override
   State<SeatSelectionScreen> createState() => _SeatSelectionScreenState();
@@ -68,6 +73,18 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                 ),
               ),
             ),
+            if (widget.session.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  'Sessão: ${widget.session}',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.blue,
+                  ),
+                ),
+              ),
             const SizedBox(height: 8),
             const Text(
               'Toque em quantas poltronas quiser',
@@ -177,6 +194,7 @@ class _SeatSelectionScreenState extends State<SeatSelectionScreen> {
                             builder: (context) => CombosScreen(
                               movieTitle: widget.movieTitle,
                               seats: seatsSelecionados,
+                              session: widget.session,
                             ),
                           ),
                         );

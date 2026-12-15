@@ -13,6 +13,7 @@ void main() {
         'vote_average': 7.5,
         'release_date': '2026-01-15',
         'adult': false,
+        'genre_ids': <int>[28, 35],
       });
 
       expect(movie.id, 42);
@@ -22,6 +23,7 @@ void main() {
       expect(movie.voteAverage, 7.5);
       expect(movie.releaseDate, '2026-01-15');
       expect(movie.adult, isFalse);
+      expect(movie.genreIds, <int>[28, 35]);
     });
 
     test('uses safe defaults when fields are missing', () {

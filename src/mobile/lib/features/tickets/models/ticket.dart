@@ -8,6 +8,7 @@ class Ticket {
     required this.seat,
     required this.purchasedAt,
     this.combos = const <String, int>{},
+    this.session = '',
   });
 
   /// Preço de um ingresso (sem combos).
@@ -20,6 +21,9 @@ class Ticket {
 
   /// Quantidades de combos compradas junto com este ingresso (`id -> qtd`).
   final Map<String, int> combos;
+
+  /// Sessão escolhida (data e horário), quando informada.
+  final String session;
 
   factory Ticket.fromJson(Map<String, dynamic> json) {
     final rawCombos = json['combos'];
@@ -39,6 +43,7 @@ class Ticket {
       purchasedAt: DateTime.tryParse(json['date']?.toString() ?? '') ??
           DateTime.fromMillisecondsSinceEpoch(0),
       combos: combos,
+      session: json['session']?.toString() ?? '',
     );
   }
 
@@ -48,6 +53,7 @@ class Ticket {
         'seat': seat,
         'date': purchasedAt.toIso8601String(),
         'combos': combos,
+        'session': session,
       };
 
   /// Conteúdo codificado no QR Code do ingresso.
