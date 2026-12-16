@@ -59,8 +59,27 @@ class _MovieDetailScreenState extends State<MovieDetailScreen> {
 
   Future<void> _abrirTrailer(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    var abriu = false;
+
+    // Tenta o app externo (YouTube/navegador) e, se falhar, o modo padrão.
+    for (final modo in <LaunchMode>[
+      LaunchMode.externalApplication,
+      LaunchMode.platformDefault,
+    ]) {
+      try {
+        abriu = await launchUrl(uri, mode: modo);
+        if (abriu) break;
+      } catch (e) {
+        abriu = false;
+      }
+    }
+
+    if (!abriu && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Não foi possível abrir o trailer neste dispositivo.'),
+        ),
+      );
     }
   }
 
